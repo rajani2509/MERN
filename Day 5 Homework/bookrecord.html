@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+     rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+       crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <div style="width: 30%; margin: auto;">
+            <div class="row mt-4">
+                <label for="inputID" class="sm:col-2 col-form-label col-form-label-lg">Book ID</label>
+                <div class="sm:col-10">
+                    <input
+                    type="number"
+                    class="form-control form-control-lg"
+                    id="inputID"
+                    placeholder="Book ID" />
+                </div>
+            </div>
+            <div class="row mt-4">
+                <label for="inputName" class="sm:col-2 col-form-label col-form-label-lg"> BookName</label>
+                <div class="sm:col-10">
+                    <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="inputName"
+                    placeholder="Book name" />
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <label for="inputAuthor" class="sm:col-2 col-form-label col-form-label-lg">Book Author</label>
+                <div class="sm:col-10">
+                    <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="inputAuthor"
+                    placeholder="Book Author" />
+                </div>
+            </div>
+
+             <div class="row mt-4">
+                <label for="inputType" class="sm:col-2 col-form-label col-form-label-lg">Book Type</label>
+                <div class="sm:col-10">
+                    <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="inputType"
+                    placeholder="Type of book" />
+                </div>
+            </div>
+
+             <div class="row mt-4">
+                <label for="inputPrice" class="sm:col-2 col-form-label col-form-label-lg">Price</label>
+                <div class="sm:col-10">
+                    <input
+                    type="number"
+                    class="form-control form-control-lg"
+                    id="inputPrice"
+                    placeholder="Price of book" />
+                </div>
+            </div>
+            <button type="button" class="btn-solid theme-primary" onclick="submit()">Submit</button>
+        </div>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Author</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody id="t_body"></tbody>
+            <tfoot></tfoot>
+        </table>
+    </div>
+        <script>
+            function submit(){
+                let id = document.getElementById("inputID").value
+                let name = document.getElementById("inputName").value
+                let author = document.getElementById("inputAuthor").value
+                let type = document.getElementById("inputType").value
+                let price = document.getElementById("inputPrice").value
+
+                let tbody = document.getElementById("t_body")
+
+                let row = `<tr>
+                    <td>${id}</td>
+                    <td>${name}</td>
+                    <td>${author}</td>
+                    <td>${type}</td>
+                    <td>${price}</td>
+                    </tr>`
+
+                tbody.innerHTML += row;
+            }
+        </script>
+</body>
+</html>

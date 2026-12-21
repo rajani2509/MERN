@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+     rel="stylesheet" 
+     integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+   <div class="container">
+        <div style="width: 30%; margin: auto;">
+            <div class="row mt-4">
+                <label for="inputName" class="sm:col-2 col-form-label col-form-label-lg">Name</label>
+                <div class="sm:col-10">
+                    <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="inputName"
+                    placeholder="Student name" />
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <label for="inputPRN" class="sm:col-2 col-form-label col-form-label-lg">PRN</label>
+                <div class="sm:col-10">
+                    <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="inputPRN"
+                    placeholder="Student PRN" />
+                </div>
+            </div>
+            <button type="button" class="btn-solid theme-primary" onclick="register()">Register</button>
+        </div>
+
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>PRN</th>
+                </tr>
+            </thead>
+            <tbody id="t_body"></tbody>
+            <tfoot></tfoot>
+        </table>
+    </div>
+ <script>
+    function register(){
+        let name = document.getElementById("inputName").value 
+        let prn = document.getElementById("inputPRN").value 
+
+         const tbody = document.getElementById("t_body")
+
+            const row = `<tr>
+                        <td>${name}</td>
+                        <td>${prn}</td>
+                        </tr>`
+                tbody.innerHTML += row;
+    }
+ </script>
+</table>
+</body>
+</html>
