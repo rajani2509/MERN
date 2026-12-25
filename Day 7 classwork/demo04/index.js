@@ -52,7 +52,7 @@ async function main() {
         // else
         //    console.log("User Not Found")
 
-        const count = await updatePassword(111, 'admin#123')
+        const count = await updatePassword(2, 'admin#123')
         console.log("Passwords changed:", count)
     } catch(err) {
         console.log("ERROR: ", err)
