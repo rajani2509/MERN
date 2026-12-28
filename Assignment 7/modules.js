@@ -1,130 +1,215 @@
-const mysql = require ("mysql2/promise")
-const dotenv = require('dotenv')
+const mysql = require("mysql2/promise")
+const dotenv = require("dotenv")
+
 dotenv.config()
 
 const db = mysql.createPool({
-            host:process.env.DB_HOST,
-            port:process.env.DB_PORT || 3306,
-            user:process.env.DB_USER,
-            password:process.env.DB_PASSWORD,
-            database:process.env.DB_NAME,
-            connectionLimit:10,
-            waitForConnections:true
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    connectionLimit: 10,
+    waitForConnections: true
 })
 
-async function getAllModules(){
-    try{
-        const sql = "select * from modules"
+// 1. Get all users
+async function getAllUsers() {
+    try {
+        const sql = "SELECT * FROM user"
         const [rows] = await db.execute(sql)
         return rows
-    }catch(err){
+    } catch(err) {
         console.log(err)
     }
 }
 
-async function getModulesByCourse(courseId) {
-    try{
-
-        const sql = "SELECT * FROM modules WHERE course_id = ?"
-        const [rows] = await db.execute(sql,[courseId])
-        return rows
-    } catch(err){
-        console.log(err)
-    }
-    
-}
-
-async function createModule(courseId, moduleName,description, plannedHours){
-
-    try{
-        const sql = "INSERT INTO modules (course_id,module_name,description,planned_hours) VALUES(?,?,?,?)";
-        const [rows] = await db.execute(sql,[courseId, moduleName,description, plannedHours])
-        return rows.insertId;
-    } catch(err){
-        console.log(err)
-    }    
-}
-
-async function updateModule(moduleId, moduleName,description, plannedHours) {
-    try{
-        const sql = "UPDATE modules SET module_name=?,description=?,planned_hours=? WHERE module_id = ?"
-        const [reslt] = await db.execute(sql,[moduleName,description, plannedHours,moduleId])
-        return reslt.affectedRows
-    }catch(err){
-        console.log(err)
-    }
-}
-async function updateModuleStatus(moduleId, status) {
-    try{
-
-        const sql = "UPDATE modules SET status = ? WHERE module_id = ?"
-        const [row] = await db.execute(sql,[status,moduleId])
-        return row.affectedRows
-    }catch(err){
-        console.log(err)
-    }
-}
-
-
-async function deleteModule(moduleId) {
+// 2. Get user by ID
+async function getUserById(userId) {
     try {
-       
-        const sql = "DELETE FROM modules WHERE module_id = ?"
-        const [rows] = await db.execute(sql,[moduleId])
-        return rows.affectedRows
-    } catch (error) {
-        console.log(error)
-    }    
+        const sql = "SELECT * FROM user WHERE user_id = ?"
+        const [rows] = await db.execute(sql, [userId])
+        return rows
+    } catch(err) {
+        console.log(err)
+    }
 }
-async function main() {
-    try{
 
-        const rows = await getAllModules()
+// 3. Get user by email
+async function getUserByEmail(email) {
+    try {
+        const sql = "SELECT * FROM user WHERE email = ?"
+        const [rows] = await db.execute(sql, [email])
+        return rows
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// 4. Create user
+async function createUser(
+    name,
+    email,
+    password,
+    phone,
+    designation,
+    role
+) {
+    try {
+        const sql = `INSERT INTO user
+        (name, email, password, phone, designation, role)
+        VALUES (?, ?, ?, ?, ?, ?)`
+
+        const [result] = await db.execute(sql, [
+            name,
+            email,
+            password,
+            phone,
+            designation,
+            role
+        ])
+
+        return result.affectedRows
+
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// 5. Update user
+async function updateUser(
+    userId,
+    name,
+    phone,
+    designation
+) {
+    try {
+        const sql = `UPDATE user
+        SET name = ?, phone = ?, designation = ?
+        WHERE user_id = ?`
+
+        const [result] = await db.execute(sql, [
+            name,
+            phone,
+            designation,
+            userId
+        ])
+
+        return result.affectedRows
+
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// 6. Update user status
+async function updateUserStatus(userId, status) {
+    try {
+        const sql = `UPDATE user
+        SET status = ?
+        WHERE user_id = ?`
+
+        const [result] = await db.execute(sql, [
+            status,
+            userId
+        ])
+
+        return result.affectedRows
+
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// 7. Delete user
+async function deleteUser(userId) {
+    try {
+        const sql = "DELETE FROM user WHERE user_id = ?"
+
+        const [result] = await db.execute(sql, [userId])
+
+        return result.affectedRows
+
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// Main function
+async function main() {
+    try {
+
+        // Get all users
+        const rows = await getAllUsers()
+        console.log("All Users:")
         console.log(rows)
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        console.log("-----------------------------------")
 
-        const rows1 = await getModuleById(11)
+        // Get user by ID
+        const rows1 = await getUserById(101)
+        console.log("User By ID:")
         console.log(rows1)
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        console.log("-----------------------------------")
 
-        const row7 = await getModulesByCourse(101)
-        console.log(row7)
+        // Get user by email
+        const rows2 = await getUserByEmail(
+            "nilesh@gmail.com"
+        )
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        console.log("User By Email:")
+        console.log(rows2)
 
-        // const rows2 = await createModule(101, "Operating Systems & Linux", "Process management, memory allocation, shell scripting, and Linux file systems.", 35);
-        // console.log(`New Module Id: ${rows2}`)
+        console.log("-----------------------------------")
 
-        // console.log("-----------------------------------------------------------------------------")
-        // console.log("-----------------------------------------------------------------------------")
+        // Create user
+        /*
+        const res0 = await createUser(
+            "Sejal",
+            "sejal@gmail.com",
+            "Sejal@123",
+            "8956231245",
+            "Employee",
+            "staff"
+        )
 
-        const row3 = await updateModule(11, "Advanced Operating Systems & Linux", "Kernel architecture, process scheduling, memory management, and shell scripting.", 40)
-        console.log(`No of rows afected ${row3} after update`)
+        console.log("Rows affected after createUser():", res0)
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        console.log("-----------------------------------")
+        */
 
-        const row4 = await updateModuleStatus(12,'Completed')
-        console.log(`No. of rows affected ${row4} after update status`)
+        // Update user
+        const res = await updateUser(
+            103,
+            "Sejal",
+            "5689231245",
+            "Customer"
+        )
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        console.log("No. of rows affected after updateUser():", res)
 
-        const row5 = await deleteModule(19)
-        console.log(`No. of rows affected ${row5} after delete`)
+        console.log("-----------------------------------")
 
-        console.log("-----------------------------------------------------------------------------")
-        console.log("-----------------------------------------------------------------------------")
+        // Update user status
+        const res1 = await updateUserStatus(104, "active")
 
-    } catch(err){
-        console.log(err)
-    }
-    finally{
+        console.log("No. of rows affected after updateUserStatus():", res1)
+
+        console.log("-----------------------------------")
+
+        // Delete user
+        /*
+        const res2 = await deleteUser(104)
+
+        console.log("No. of rows affected after deleteUser():", res2)
+
+        console.log("-----------------------------------")
+        */
+
+    } catch(err) {
+        console.log("ERROR:", err)
+    } finally {
         await db.end()
     }
 }
