@@ -47,27 +47,13 @@ async function getUserByEmail(email) {
 }
 
 // 4. Create user
-async function createUser(
-    name,
-    email,
-    password,
-    phone,
-    designation,
-    role
-) {
+async function createUser(name,email,password,phone,designation,role) {
     try {
         const sql = `INSERT INTO user
         (name, email, password, phone, designation, role)
         VALUES (?, ?, ?, ?, ?, ?)`
 
-        const [result] = await db.execute(sql, [
-            name,
-            email,
-            password,
-            phone,
-            designation,
-            role
-        ])
+        const [result] = await db.execute(sql, [name,email,password,phone,designation,role])
 
         return result.affectedRows
 
@@ -77,12 +63,7 @@ async function createUser(
 }
 
 // 5. Update user
-async function updateUser(
-    userId,
-    name,
-    phone,
-    designation
-) {
+async function updateUser(userId,name,phone,designation) {
     try {
         const sql = `UPDATE user
         SET name = ?, phone = ?, designation = ?
@@ -109,10 +90,7 @@ async function updateUserStatus(userId, status) {
         SET status = ?
         WHERE user_id = ?`
 
-        const [result] = await db.execute(sql, [
-            status,
-            userId
-        ])
+        const [result] = await db.execute(sql, [status,userId])
 
         return result.affectedRows
 

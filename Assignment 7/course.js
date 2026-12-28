@@ -37,25 +37,14 @@ async function getCourseById(courseId) {
 
 // 3. Create course
 async function createCourse(
-    courseName,
-    description,
-    startDate,
-    endDate,
-    totalPlannedHours
-) {
+courseName,description,startDate,endDate,totalPlannedHours) {
     try {
         const sql = `INSERT INTO courses
         (course_name, description, start_date,
         end_date, total_planned_hours)
         VALUES (?, ?, ?, ?, ?)`
 
-        const [result] = await db.execute(sql, [
-            courseName,
-            description,
-            startDate,
-            endDate,
-            totalPlannedHours
-        ])
+        const [result] = await db.execute(sql, [courseName,description,startDate,endDate,totalPlannedHours])
 
         return result.affectedRows
 
@@ -71,10 +60,7 @@ async function updateCourseStatus(courseId, status) {
         SET status = ?
         WHERE course_id = ?`
 
-        const [result] = await db.execute(sql, [
-            status,
-            courseId
-        ])
+        const [result] = await db.execute(sql, [status,courseId])
 
         return result.affectedRows
 
