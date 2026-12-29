@@ -5,11 +5,13 @@ create database mern_web_db;
 use database
 use mern_web_db;
 => Database changed
+
 createing tables
 create table departments(department_id int primary key AUTO_INCREMENT,
 department_name VARCHAR(50)  UNIQUE NOT NULL,
 location VARCHAR(50) NOT NULL);
 => Query OK, 0 rows affected (0.07 sec)
+
 CREATE TABLE users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     first_name VARCHAR(50) NOT NULL,
